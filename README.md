@@ -4,7 +4,9 @@ Transcribe a recording into text, with optional word timestamps. The worker runs
 
 ## Deploy the worker
 
-Create a **queue-based** endpoint using the **Cohere Transcribe 2** template. Choose a CUDA 13 host with one NVIDIA GPU with 24 GB of VRAM. Start with zero active workers, one max worker, and a 600-second execution timeout. The template supplies a 25 GB container disk. The worker uses the Runpod queue and needs no app secrets, exposed ports, or mounted volume. [Runpod endpoint configuration](https://docs.runpod.io/serverless/endpoints/endpoint-configurations)
+Create a **queue-based** endpoint with the image `madiator2011/cohere-transcribe-2-worker:1.0.0`. Once the listing is published, you can also select **Cohere Transcribe 2** in [Runpod Hub](https://console.runpod.io/hub).
+
+Use one 24 GB NVIDIA GPU (`AMPERE_24`) on a CUDA 13 host and a 25 GB container disk. Start with zero active workers, one max worker, and a 600-second execution timeout. The first request can spend several minutes in the queue while the image downloads. The worker needs no app secrets, exposed ports, or mounted volume. [Runpod endpoint configuration](https://docs.runpod.io/serverless/endpoints/endpoint-configurations)
 
 ## Transcribe a recording
 
@@ -44,7 +46,13 @@ Set `JOB_ID` to the ID returned by `/run`. When the job is `COMPLETED`, read `ou
 
 ## Build and test locally
 
-Run these commands from the repository root with a CUDA-capable Docker environment and the `job.json` from above.
+Use the `job.json` from above or create one from the [Hub test](.runpod/tests.json). The test includes a short MP3 of “Good morning” synthesized with eSpeak NG. Hub supplies the outer `input` field automatically. For a local run, add it once with this command from the repository root.
+
+```bash
+python3 -c 'import json; print(json.dumps({"input": json.load(open(".runpod/tests.json"))["tests"][0]["input"]}))' > job.json
+```
+
+Build and run the worker in a CUDA-capable Docker environment. For the Hub sample, check that the transcript reads “Good morning” and that both words have ordered, non-overlapping timestamps.
 
 ```bash
 docker build --platform linux/amd64 -t cohere-transcribe-2-worker:1.0.0 .

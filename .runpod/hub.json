@@ -1,0 +1,13 @@
+{
+  "title": "Cohere Transcribe 2",
+  "description": "Transcribe audio in 14 languages with automatic language detection, clean or verbatim text, and optional word timestamps.",
+  "type": "serverless",
+  "category": "audio",
+  "config": {
+    "runsOn": "GPU",
+    "gpuCount": 1,
+    "gpuIds": "AMPERE_24",
+    "containerDiskInGb": 25,
+    "allowedCudaVersions": ["13.0", "13.1", "13.2"]
+  }
+}

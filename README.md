@@ -1,5 +1,7 @@
 # Cohere Transcribe 2 on Runpod Serverless
 
+[![Runpod](https://api.runpod.io/badge/kodxana/cohere-transcribe-2-worker)](https://console.runpod.io/hub/listing/kodxana/cohere-transcribe-2-worker)
+
 Transcribe a recording into text, with optional word timestamps. The worker runs the full 2.15B-parameter **Cohere Transcribe 2** model on NVIDIA GPUs. The model weights are bundled in the image so workers can load them offline. [Model card](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) · [Docker Hub image](https://hub.docker.com/r/madiator2011/cohere-transcribe-2-worker/tags)
 
 ## Deploy the worker

@@ -4,7 +4,7 @@ Transcribe a recording into text, with optional word timestamps. The worker runs
 
 ## Deploy the worker
 
-Create a **queue-based** endpoint using the private **Cohere Transcribe 2** template (`w2rzkmwsrd`). Choose a CUDA 13 host with one NVIDIA GPU with 24 GB of VRAM. Start with zero active workers, one max worker, and a 600-second execution timeout. The template supplies a 25 GB container disk. The worker uses the Runpod queue and needs no app secrets, exposed ports, or mounted volume. [Runpod endpoint configuration](https://docs.runpod.io/serverless/endpoints/endpoint-configurations)
+Create a **queue-based** endpoint using the **Cohere Transcribe 2** template. Choose a CUDA 13 host with one NVIDIA GPU with 24 GB of VRAM. Start with zero active workers, one max worker, and a 600-second execution timeout. The template supplies a 25 GB container disk. The worker uses the Runpod queue and needs no app secrets, exposed ports, or mounted volume. [Runpod endpoint configuration](https://docs.runpod.io/serverless/endpoints/endpoint-configurations)
 
 ## Transcribe a recording
 
